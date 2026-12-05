@@ -3,6 +3,14 @@
 # 2.1.0
 
 - Update to linux-voice-assistant [2.1.0](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.1.0)
+- **Breaking:** wake words use the new directory layout with `internal`, `downloaded` and `custom` folders in `/share/assist_satellite/wakewords` [#591](https://github.com/OHF-Voice/linux-voice-assistant/pull/591). The `download_dir` option was removed. Put your own wake words in `/share/assist_satellite/wakewords/custom/microwakeword` (or `openwakeword`). Wake words that Home Assistant sent before are downloaded again and have to be selected again in Home Assistant.
+- Add Sendspin support: control a Sendspin player such as the Local Audio app and duck it while the assistant is active [#638](https://github.com/OHF-Voice/linux-voice-assistant/pull/638). New options `enable_sendspin_bridge`, `sendspin_control_dir` and `sendspin_player_duck_mode`. The app now has read-only access to the config folders of other apps to find the player's control socket.
+- Add the `mpv_player_duck_mode` option to pause the music instead of lowering it while ducking [#603](https://github.com/OHF-Voice/linux-voice-assistant/pull/603)
+- Add the `wake_word_2` option to select the second default wake word [#575](https://github.com/OHF-Voice/linux-voice-assistant/pull/575)
+- Add the `enable_zeroconf` option to disable the mDNS announcement [#585](https://github.com/OHF-Voice/linux-voice-assistant/pull/585)
+- Add the `music_output_device` option to use a separate output for music
+- Fix `listen_during_wake_sound` having no effect
+- Fix option names and typos in the documentation and translations
 
 # 2.0.0
 
@@ -66,4 +74,3 @@
 - Support for custom wake word models downloaded from Home Assistant, stored in `/share/assist_satellite/local`
 - Satellite name, mute switch, and thinking sound toggle exposed as entities in Home Assistant
 - New media player entity with volume control for both satellite and media player
-

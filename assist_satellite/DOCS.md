@@ -159,8 +159,9 @@ no effect. See [Sendspin](#sendspin-and-the-local-audio-app).
 
 ### Option: `sendspin_control_dir`
 
-Directory that contains the `control.sock` of the Sendspin player. Leave empty
-to detect the Local Audio app automatically (default: empty).
+Directory that contains the `control.sock` of the Sendspin player (default:
+`/run/sendspin-cli`). If it contains no `control.sock`, the Local Audio app is
+detected automatically.
 
 ### Option: `sendspin_player_duck_mode`
 
@@ -310,7 +311,7 @@ Nothing else has to be configured. The default options are:
 
 ```yaml
 enable_sendspin_bridge: true
-sendspin_control_dir: ""
+sendspin_control_dir: /run/sendspin-cli
 sendspin_player_duck_mode: pulse
 ```
 
